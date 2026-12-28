@@ -1,0 +1,56 @@
+{
+    "apps": {
+        "shell": [
+            "fish"
+        ],
+        "terminal": [
+            "alacritty"
+        ],
+        "browser": [
+            "brave"
+        ],
+        "editor": [
+            "nvim"
+        ],
+        "fileExplorer": [
+            "dolphin"
+        ],
+        "audioSettings": [
+            "hyprpwcenter"
+        ]
+    },
+    "paths": {
+        "wallpapersDir": "~/Pictures/Wallpapers"
+    },
+    "scheme": {
+        "smart": {
+            "mode": true,
+            "flavour": true
+        }
+    },
+    "theme": {
+        "targets": {
+            "terminal": true,
+            "hypr": true,
+            "discord": false,
+            "spicetify": false,
+            "pandora": false,
+            "fuzzel": true,
+            "btop": true,
+            "nvtop": false,
+            "htop": true,
+            "gtk": false,
+            "qt": true,
+            "warp": false,
+            "chromium": true,
+            "zed": false,
+            "cava": true
+        },
+        "iconTheme": "Breeze-Dark",
+        "iconThemeLight": "Breeze",
+        "iconThemeDark": "Breeze-Dark"
+    },
+    "record": {
+        "extraArgs": []
+    }
+}

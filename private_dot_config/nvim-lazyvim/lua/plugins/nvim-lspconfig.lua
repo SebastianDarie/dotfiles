@@ -13,6 +13,48 @@ return {
           format = auto_format,
         },
       },
+
+      qmlls = {
+        cmd = { "qmlls", "-E" },
+        filetypes = { "qml", "qmljs" },
+        -- root_dir = function(bufnr, on_dir)
+        -- return require("lspconfig.util").root_pattern(".qmlls.ini", "shell.qml", "CMakeLists.txt", ".git")(fname)
+        -- end,
+      },
+
+      vtsls = {
+        settings = {
+          -- complete_function_calls = true,
+          -- vtsls = {
+          --   enableMoveToFileCodeAction = true,
+          --   autoUseWorkspaceTsdk = true,
+          --   experimental = {
+          --     maxInlayHintLength = 30,
+          --     completion = {
+          --       enableServerSideFuzzyMatch = true,
+          --     },
+          --   },
+          -- },
+          typescript = {
+            tsserver = {
+              maxTsServerMemory = 6144,
+              nodePath = "~/.local/share/fnm/node-versions/v24.13.0/installation/bin/node",
+            },
+            -- updateImportsOnFileMove = { enabled = "always" },
+            -- suggest = {
+            --   completeFunctionCalls = true,
+            -- },
+            -- inlayHints = {
+            --   enumMemberValues = { enabled = true },
+            --   functionLikeReturnTypes = { enabled = true },
+            --   parameterNames = { enabled = "literals" },
+            --   parameterTypes = { enabled = true },
+            --   propertyDeclarationTypes = { enabled = true },
+            --   variableTypes = { enabled = false },
+            -- },
+          },
+        },
+      },
     },
     setup = {
       eslint = function()

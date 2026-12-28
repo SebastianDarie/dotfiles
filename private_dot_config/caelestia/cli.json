@@ -1,0 +1,93 @@
+{
+    "toggles": {
+        "communication": {
+            "discord": {
+                "enable": false,
+                "match": [
+                    {
+                        "class": "discord"
+                    }
+                ],
+                "command": [
+                    "discord"
+                ],
+                "move": true
+            },
+            "whatsapp": {
+                "enable": false,
+                "match": [
+                    {
+                        "class": "whatsapp"
+                    }
+                ],
+                "move": true
+            }
+        },
+        "music": {
+            "spotify": {
+                "enable": false,
+                "match": [
+                    {
+                        "class": "Spotify"
+                    },
+                    {
+                        "initialTitle": "Spotify"
+                    },
+                    {
+                        "initialTitle": "Spotify Free"
+                    }
+                ],
+                "command": [
+                    "spicetify",
+                    "watch",
+                    "-s"
+                ],
+                "move": true
+            },
+            "feishin": {
+                "enable": false,
+                "match": [
+                    {
+                        "class": "feishin"
+                    }
+                ],
+                "move": true
+            }
+        },
+        "sysmon": {
+            "btop": {
+                "enable": true,
+                "match": [
+                    {
+                        "class": "btop",
+                        "title": "btop",
+                        "workspace": {
+                            "name": "special:sysmon"
+                        }
+                    }
+                ],
+                "command": [
+                    "alacritty",
+                    "--title",
+                    "btop",
+                    "-e",
+                    "btop"
+                ]
+            }
+        },
+        "todo": {
+            "todoist": {
+                "enable": false,
+                "match": [
+                    {
+                        "class": "Todoist"
+                    }
+                ],
+                "command": [
+                    "todoist"
+                ],
+                "move": true
+            }
+        }
+    }
+}
