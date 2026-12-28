@@ -1,9 +1,12 @@
 return {
-  { "EdenEast/nightfox.nvim", opts = {
-    options = {
-      transparent = true,
+  {
+    "EdenEast/nightfox.nvim",
+    opts = {
+      options = {
+        transparent = true,
+      },
     },
-  } }, -- lazy
+  }, -- lazy
 
   -- {
   --   "scottmckendry/cyberdream.nvim",

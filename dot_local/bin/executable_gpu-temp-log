@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BDF="${GPU_PCI_BDF:-0000:03:00.0}"
+ROOT="/sys/bus/pci/devices/$BDF/hwmon"
+
+declare -A sensor_path=()
+
+# Discover sensors by their labels, not by temp1/temp2/temp3 ordering.
+for hwmon in "$ROOT"/hwmon*; do
+    [[ -d "$hwmon" ]] || continue
+
+    for label_file in "$hwmon"/temp*_label; do
+        [[ -r "$label_file" ]] || continue
+
+        input_file="${label_file%_label}_input"
+        [[ -r "$input_file" ]] || continue
+
+        label="$(<"$label_file")"
+        key="${label,,}"
+        key="${key// /}"
+        key="${key//_/}"
+        key="${key//-/}"
+
+        case "$key" in
+            edge|gpuedge)
+                sensor_path[edge]="$input_file"
+                ;;
+            junction|gpujunction|hotspot|gpuhotspot)
+                sensor_path[junction]="$input_file"
+                ;;
+            mem|memory|gpumem|gpumemory|memoryjunction|gpumemoryjunction|vram)
+                sensor_path[memory]="$input_file"
+                ;;
+        esac
+    done
+done
+
+missing=()
+for key in edge junction memory; do
+    [[ -n "${sensor_path[$key]:-}" ]] || missing+=("$key")
+done
+
+if ((${#missing[@]})); then
+    echo "Could not identify all three temperature sensors."
+    echo "Missing: ${missing[*]}"
+    echo
+    echo "Sensors exposed by $BDF:"
+
+    for hwmon in "$ROOT"/hwmon*; do
+        [[ -d "$hwmon" ]] || continue
+        echo "HWMON: $hwmon ($(cat "$hwmon/name" 2>/dev/null || echo unknown))"
+
+        for input_file in "$hwmon"/temp*_input; do
+            [[ -r "$input_file" ]] || continue
+            label_file="${input_file%_input}_label"
+            label="unlabelled"
+            [[ -r "$label_file" ]] && label="$(<"$label_file")"
+            raw="$(<"$input_file")"
+            awk -v name="$(basename "$input_file")" \
+                -v label="$label" -v raw="$raw" \
+                'BEGIN { printf "  %-14s %-12s %.1f C\n", name, label, raw/1000 }'
+        done
+    done
+
+    exit 1
+fi
+
+OUT_DIR="$HOME/Games/MangoHudLogs"
+mkdir -p "$OUT_DIR"
+OUT="$OUT_DIR/gpu-temps-$(date +%Y%m%d-%H%M%S).csv"
+
+printf 'timestamp,edge_c,junction_c,memory_c\n' > "$OUT"
+
+echo "GPU temperature logging started."
+echo "Edge:     ${sensor_path[edge]}"
+echo "Junction: ${sensor_path[junction]}"
+echo "Memory:   ${sensor_path[memory]}"
+echo
+
+# Print driver-reported critical limits, if exposed.
+for key in edge junction memory; do
+    path="${sensor_path[$key]}"
+    crit="${path%_input}_crit"
+
+    if [[ -r "$crit" ]]; then
+        raw="$(<"$crit")"
+        awk -v name="$key" -v raw="$raw" \
+            'BEGIN { if (raw > 0) printf "%s critical limit: %.1f C\n", name, raw/1000 }'
+    fi
+done
+
+echo
+echo "Writing samples every second to:"
+echo "$OUT"
+echo "Press Ctrl+C to stop."
+
+trap 'echo; echo "Stopped. Log saved to: $OUT"; exit 0' INT TERM
+
+while true; do
+    edge="$(<"${sensor_path[edge]}")"
+    junction="$(<"${sensor_path[junction]}")"
+    memory="$(<"${sensor_path[memory]}")"
+    timestamp="$(date --iso-8601=seconds)"
+
+    awk -v ts="$timestamp" -v e="$edge" -v j="$junction" -v m="$memory" \
+        'BEGIN { printf "%s,%.1f,%.1f,%.1f\n", ts, e/1000, j/1000, m/1000 }' \
+        >> "$OUT"
+
+    sleep 1
+done

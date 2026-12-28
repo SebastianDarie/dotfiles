@@ -1,0 +1,41 @@
+{
+    "groups": {
+        "apps": [
+        ],
+        "aur_helper": [
+            "paru"
+        ],
+        "browser": [
+        ],
+        "chat": [
+        ],
+        "compositor": [
+            "hypr"
+        ],
+        "editor": [
+        ],
+        "files": [
+        ],
+        "shell": [
+        ],
+        "sysmon": [
+        ],
+        "system": [
+            "bluetooth",
+            "clipboard",
+            "network",
+            "pipewire",
+            "tools"
+        ],
+        "terminal": [
+        ],
+        "theming": [
+            "fonts"
+        ]
+    },
+    "source": {
+        "branch": "main",
+        "url": "https://github.com/caelestia-dots/caelestia.git"
+    },
+    "version": 1
+}

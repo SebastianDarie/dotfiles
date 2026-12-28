@@ -2,7 +2,7 @@
 history = 5000
 
 [font]
-# normal = { family = "Jetbrains Nerdfont Mono", style = "Regular" }
+#normal = { family = "Jetbrains Nerdfont Mono", style = "Regular" }
 # for 4k
 size = 15
 # for 4k with 125 scale
@@ -15,7 +15,10 @@ size = 15
 opacity = 0.8
 decorations = "none"
 
-[general]
-import = ["~/.config/alacritty/carbonfox.toml"]
+[colors]
+transparent_background_colors = true
+
+# [general]
+# import = ["~/.config/alacritty/carbonfox.toml"]
 # import = ["~/.config/alacritty/cyberdream.toml"]
 # import = ["~/.config/alacritty/tokyonight_night.toml"]
